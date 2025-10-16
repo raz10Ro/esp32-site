@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ESP32 Live Data</title>
+  <style>
+    body { font-family: sans-serif; background: #121212; color: white; text-align: center; margin-top: 100px; }
+    #data { font-size: 1.5em; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>ESP32 Live Data</h1>
+  <div id="data">Loading...</div>
+
+  <script>
+    async function loadData() {
+      const res = await fetch('/api/data1');
+      const json = await res.json();
+      if (json.ok && json.lastData.value) {
+        document.getElementById('data').innerText =
+          JSON.stringify(json.lastData.value) + "\n\n" + json.lastData.time;
+      } else {
+        document.getElementById('data').innerText = "No data yet.";
+      }
+    }
+    setInterval(loadData, 3000);
+    loadData();
+  </script>
+</body>
+</html>
